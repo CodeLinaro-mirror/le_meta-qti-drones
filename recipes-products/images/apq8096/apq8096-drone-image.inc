@@ -10,3 +10,6 @@ IMAGE_INSTALL += "lib32-ncurses-terminfo-base"
 IMAGE_INSTALL += "lib32-ncurses-libncurses"
 IMAGE_INSTALL += "lib32-libgomp"
 IMAGE_INSTALL += "lib32-libgomp-dev"
+#ROS
+IMAGE_INSTALL += "packagegroup-ros-qti"
+IMAGE_INSTALL += "lib32-ros-tests"
