@@ -5,39 +5,39 @@ inherit packagegroup
 
 PACKAGES = "${PN}"
 
-RDEPENDS_${PN} = "\ 
-    lib32-packagegroup-ros-comm \
-    lib32-actionlib \
-    lib32-bond \
-    lib32-bondcpp \
-    lib32-bondpy \
-    lib32-smclib \
-    lib32-class-loader \
-    lib32-actionlib-msgs \
-    lib32-diagnostic-msgs \
-    lib32-nav-msgs \
-    lib32-geometry-msgs \
-    lib32-sensor-msgs \
-    lib32-shape-msgs \
-    lib32-stereo-msgs \
-    lib32-trajectory-msgs \
-    lib32-visualization-msgs \
-    lib32-dynamic-reconfigure \
-    lib32-tf2 \
-    lib32-tf2-msgs \
-    lib32-tf2-py \
-    lib32-tf2-ros \
-    lib32-tf \
-    lib32-image-transport \
-    lib32-nodelet-topic-tools \
-    lib32-nodelet \
-    lib32-pluginlib \
-    lib32-cmake-modules \
-    lib32-rosconsole-bridge \
-    lib32-ros-scripts \
-    lib32-camera-info-manager \
-    lib32-python-rosdep \
-    lib32-python-json \
-    lib32-git \
-    lib32-python-empy \
-"
+RDEPENDS_${PN} = "\
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-packagegroup-ros-comm', 'packagegroup-ros-comm', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-actionlib', 'actionlib', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-bond', 'bond', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-bondpy', 'bondpy', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-bondcpp', 'bondcpp', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-smclib', 'smclib', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-class-loader', 'class-loader', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-actionlib-msgs', 'actionlib-msgs', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-diagnostic-msgs', 'diagnostic-msgs', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-nav-msgs', 'nav-msgs', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-geometry-msgs', 'geometry-msgs', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-sensor-msgs', 'sensor-msgs', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-shape-msgs', 'shape-msgs', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-stereo-msgs', 'stereo-msgs', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-trajectory-msgs', 'trajectory-msgs', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-visualization-msgs', 'visualization-msgs', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-dynamic-reconfigure', 'dynamic-reconfigure', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-tf2', 'tf2', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-tf2-msgs', 'tf2-msgs', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-tf2-py', 'tf2-py', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-tf2-ros', 'tf2-ros', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-tf', 'tf', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-image-transport', 'image-transport', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-nodelet-topic-tools', 'nodelet-topic-tools', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-nodelet', 'nodelet', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-pluginlib', 'pluginlib', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-cmake-modules', 'cmake-modules', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-rosconsole-bridge', 'rosconsole-bridge', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-ros-scripts', 'ros-scripts', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-camera-info-manager', 'camera-info-manager', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-python-rosdep', 'python-rosdep', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-python-json', 'python-json', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-git', 'git', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-python-empy', 'python-empy', d)} \
+"  

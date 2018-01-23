@@ -11,5 +11,5 @@ IMAGE_INSTALL += "lib32-ncurses-libncurses"
 IMAGE_INSTALL += "lib32-libgomp"
 IMAGE_INSTALL += "lib32-libgomp-dev"
 #ROS
-IMAGE_INSTALL += "packagegroup-ros-qti"
-IMAGE_INSTALL += "lib32-ros-tests"
+IMAGE_INSTALL += "${@base_contains('DISTRO_FEATURES', 'ROS', 'packagegroup-ros-qti', '', d)}"
+IMAGE_INSTALL += "${@base_contains('DISTRO_FEATURES', 'ROS', 'lib32-ros-tests', '', d)}"

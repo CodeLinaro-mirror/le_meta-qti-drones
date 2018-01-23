@@ -5,7 +5,13 @@ LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/\
 ${LICENSE};md5=3775480a712fc46a69647678acb234cb"
 
 DEPENDS += "message-generation roscpp rosconsole roscpp-serialization rostime std-msgs libRoboticsCamera"
-RDEPENDS_${PN} += "lib32-adreno lib32-lib-robotics-camera lib32-libssl lib32-libcrypto lib32-zlib"
+RDEPENDS_${PN} += "\
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-adreno', 'adreno', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-lib-robotics-camera', 'lib-robotics-camera', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-libssl', 'libssl', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-libcrypto', 'libcrypto', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'ROS-32', 'lib32-zlib', 'zlib', d)} \
+"
 
 FILESPATH =+ "${WORKSPACE}/vendor/qcom/proprietary/drones/sensortest:"
 SRC_URI = "file://ros-tests"
