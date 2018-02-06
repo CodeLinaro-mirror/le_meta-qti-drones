@@ -15,11 +15,14 @@ def get_depends(d):
 
 DEPENDS = "liblog"
 DEPENDS += "libcutils"
-DEPENDS += "native-frameworks"
+DEPENDS += " ${@base_contains('DISTRO', 'robot-som', 'binder', 'native-frameworks', d)}"
 DEPENDS += "system-core"
 DEPENDS += "glib-2.0"
 DEPENDS += "${@get_depends(d)}"
 
+CPPFLAGS += " ${@base_contains('DISTRO', 'robot-som', '-I${WORKSPACE}/hardware/qcom/media/libstagefrighthw', '', d)}"
+CPPFLAGS += " ${@base_contains('DISTRO', 'robot-som', '-I${WORKSPACE}/frameworks/native/include/', '', d)}"
+LDFLAGS += " ${@base_contains('DISTRO', 'robot-som', '-lbinder', '', d)}"
 
 def get_oeconf(d):
   if d.getVar('MACHINE', True) == 'apq8096':
