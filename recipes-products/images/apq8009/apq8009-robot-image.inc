@@ -7,3 +7,6 @@ IMAGE_INSTALL += "nettle"
 IMAGE_INSTALL += "gnutls"
 IMAGE_INSTALL += "curl"
 IMAGE_INSTALL += "libwebp"
+#ROS
+IMAGE_INSTALL += "${@base_contains('DISTRO_FEATURES', 'ROS', 'packagegroup-ros-qti', '', d)}"
+IMAGE_INSTALL += "${@base_contains('DISTRO_FEATURES', 'ROS', 'ros-tests', '', d)}"
