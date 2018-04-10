@@ -13,16 +13,25 @@ def get_depends(d):
   else:
     return "media rb-camera av-frameworks"
 
+def get_depends_robot(d):
+    if d.getVar('DISTRO', True) == 'robot-som':
+        return "binder"
+    elif d.getVar('DISTRO', True) == 'robot-som-ros':
+        return "binder"
+    else:
+        return "native-frameworks"
+
 DEPENDS = "liblog"
 DEPENDS += "libcutils"
-DEPENDS += " ${@base_contains('DISTRO', 'robot-som', 'binder', 'native-frameworks', d)}"
+DEPENDS += "${@get_depends_robot(d)}"
 DEPENDS += "system-core"
 DEPENDS += "glib-2.0"
 DEPENDS += "${@get_depends(d)}"
 
-CPPFLAGS += " ${@base_contains('DISTRO', 'robot-som', '-I${WORKSPACE}/hardware/qcom/media/libstagefrighthw', '', d)}"
-CPPFLAGS += " ${@base_contains('DISTRO', 'robot-som', '-I${WORKSPACE}/frameworks/native/include/', '', d)}"
-LDFLAGS += " ${@base_contains('DISTRO', 'robot-som', '-lbinder', '', d)}"
+CPPFLAGS_append_robot-som += "-I${WORKSPACE}/hardware/qcom/media/libstagefrighthw -I${WORKSPACE}/frameworks/native/include/"
+CPPFLAGS_append_robot-som-ros += "-I${WORKSPACE}/hardware/qcom/media/libstagefrighthw -I${WORKSPACE}/frameworks/native/include/"
+LDFLAGS_append_robot-som += "-lbinder"
+LDFLAGS_append_robot-som-ros += "-lbinder"
 
 def get_oeconf(d):
   if d.getVar('MACHINE', True) == 'apq8096':
