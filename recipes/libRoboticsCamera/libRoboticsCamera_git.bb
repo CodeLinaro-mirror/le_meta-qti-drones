@@ -7,26 +7,16 @@ ${LICENSE};md5=3775480a712fc46a69647678acb234cb"
 
 PR = "r0"
 
-def get_depends(d):
-  if d.getVar('MACHINE', True) == 'apq8096':
-    return "qmmf-sdk"
-  else:
-    return "media rb-camera av-frameworks"
-
-def get_depends_robot(d):
-    if d.getVar('DISTRO', True) == 'robot-som':
-        return "binder"
-    elif d.getVar('DISTRO', True) == 'robot-som-ros':
-        return "binder"
-    else:
-        return "native-frameworks"
-
 DEPENDS = "liblog"
 DEPENDS += "libcutils"
-DEPENDS += "${@get_depends_robot(d)}"
+DEPENDS_append_apq8096 += "qmmf-sdk"
 DEPENDS += "system-core"
 DEPENDS += "glib-2.0"
-DEPENDS += "${@get_depends(d)}"
+DEPENDS += "native-frameworks"
+DEPENDS += "media rb-camera av-frameworks"
+DEPENDS_remove_apq8096 += "media rb-camera av-frameworks"
+DEPENDS_remove_robot-som += "native-frameworks"
+DEPENDS_append_robot-som += "binder"
 
 CPPFLAGS_append_robot-som += "-I${WORKSPACE}/hardware/qcom/media/libstagefrighthw -I${WORKSPACE}/frameworks/native/include/"
 CPPFLAGS_append_robot-som-ros += "-I${WORKSPACE}/hardware/qcom/media/libstagefrighthw -I${WORKSPACE}/frameworks/native/include/"
